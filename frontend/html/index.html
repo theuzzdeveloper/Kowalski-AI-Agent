@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Kowalski</title>
+</head>
+<body>
+
+    <h1>Calculadora</h1>
+
+    <input type="number" id="a" placeholder="Primeiro número">
+    <input type="number" id="b" placeholder="Segundo número">
+
+    <button id="calculate" onclick="calculate()" disabled>
+        Calcular
+    </button>
+
+    <p id="result">Resultado: </p>
+
+    <script>
+        window.addEventListener("pywebviewready", () => {
+            document.getElementById("calculate").disabled = false;
+        });
+
+        async function calculate() {
+            const a = document.getElementById("a").value;
+            const b = document.getElementById("b").value;
+            const output = document.getElementById("result");
+
+            try {
+                const result = await window.pywebview.api.calculate(a, b);
+
+                output.textContent = `Resultado: ${result}`;
+            } catch (error) {
+                output.textContent = `Erro: ${error.message}`;
+            }
+        }
+    </script>
+
+</body>
+</html>
